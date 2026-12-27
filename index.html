@@ -752,15 +752,14 @@
       <section class="section" id="session-info" aria-labelledby="heading-session">
         <div class="section-header">
           <h2 class="section-title" id="heading-session">セッション情報</h2>
-          <button type="button" class="btn-ghost-sm" id="toggle-live-btn" aria-pressed="true">状態切替 (LIVE/OFF)</button>
         </div>
         <div class="card session-card">
           <div class="session-status-row">
             <div class="status-badge is-live" id="live-badge" role="status" aria-live="polite">
               <span class="status-dot" aria-hidden="true"></span>
-              <span id="live-badge-text">LIVE</span>
+              <span id="live-badge-text">取得中</span>
             </div>
-            <span class="field-hint" id="session-note">プロトタイプ表示中</span>
+            <span class="field-hint" id="session-note">取得中…</span>
           </div>
 
           <div class="metrics-grid">
@@ -769,14 +768,14 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 配信経過時間
               </span>
-              <span class="metric-value tabular" id="elapsed-time">01:42:18</span>
+              <span class="metric-value tabular" id="elapsed-time">--:--:--</span>
             </div>
             <div class="metric-box">
               <span class="metric-label">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 同時接続数
               </span>
-              <span class="metric-value tabular" id="viewer-count">1,284</span>
+              <span class="metric-value tabular" id="viewer-count">—</span>
             </div>
           </div>
         </div>
@@ -962,9 +961,9 @@
 
       const state = {
         username: DEFAULT_USERNAME,
-        isLive: true,
-        elapsedSeconds: 6138, // 01:42:18
-        viewers: 1284,
+        sessionLive: null, // null = unknown yet
+        sessionStartTs: null,
+        sessionViewers: null,
         previewOn: true
       };
 
@@ -975,11 +974,11 @@
       const usernameError = document.getElementById("username-error");
       const activeUserPill = document.getElementById("active-user-pill");
 
-      const toggleLiveBtn = document.getElementById("toggle-live-btn");
       const liveBadge = document.getElementById("live-badge");
       const liveBadgeText = document.getElementById("live-badge-text");
       const elapsedTimeEl = document.getElementById("elapsed-time");
       const viewerCountEl = document.getElementById("viewer-count");
+      const sessionNoteEl = document.getElementById("session-note");
 
       const previewPowerBtn = document.getElementById("preview-power-btn");
       const previewContainer = document.getElementById("preview-container");
@@ -1042,18 +1041,57 @@
       }
 
       function renderSessionInfo() {
-        if (state.isLive) {
+        if (state.sessionLive === null) {
+          liveBadge.className = "status-badge is-offline";
+          liveBadgeText.textContent = "取得中";
+          elapsedTimeEl.textContent = "--:--:--";
+          viewerCountEl.textContent = "—";
+          return;
+        }
+        if (state.sessionLive) {
           liveBadge.className = "status-badge is-live";
           liveBadgeText.textContent = "LIVE";
-          elapsedTimeEl.textContent = formatDuration(state.elapsedSeconds);
-          viewerCountEl.textContent = state.viewers.toLocaleString("en-US");
+          elapsedTimeEl.textContent = state.sessionStartTs
+            ? formatDuration(Math.max(0, Math.floor((Date.now() - state.sessionStartTs) / 1000)))
+            : "--:--:--";
+          viewerCountEl.textContent = state.sessionViewers === null
+            ? "—"
+            : state.sessionViewers.toLocaleString("en-US");
         } else {
           liveBadge.className = "status-badge is-offline";
           liveBadgeText.textContent = "OFFLINE";
           elapsedTimeEl.textContent = "--:--:--";
           viewerCountEl.textContent = "0";
         }
-        toggleLiveBtn.setAttribute("aria-pressed", String(state.isLive));
+      }
+
+      function parseKickTime(value) {
+        if (!value) return null;
+        let text = String(value).trim();
+        if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(text)) {
+          text = text.replace(" ", "T") + "Z";
+        }
+        const ts = Date.parse(text);
+        return Number.isFinite(ts) ? ts : null;
+      }
+
+      function updateSessionInfo(root) {
+        if (!root || typeof root !== "object") return;
+        const live = root.livestream;
+        if (live && typeof live === "object") {
+          state.sessionLive = true;
+          state.sessionStartTs = parseKickTime(live.start_time || live.created_at);
+          const viewers = live.viewer_count ?? live.viewers ?? root.viewer_count;
+          state.sessionViewers = Number.isFinite(Number(viewers)) && viewers !== undefined && viewers !== null
+            ? Number(viewers)
+            : null;
+        } else {
+          state.sessionLive = false;
+          state.sessionStartTs = null;
+          state.sessionViewers = 0;
+        }
+        sessionNoteEl.textContent = "最終更新 " + new Date().toLocaleTimeString("ja-JP", { hour12: false });
+        renderSessionInfo();
       }
 
       function renderPreview() {
@@ -1219,6 +1257,7 @@
         try {
           const channel = await resolveModChannel(state.username);
           updateStreamInfo(channel.root);
+          updateSessionInfo(channel.root);
         } catch (err) {
           // Keep the last shown values
         }
@@ -1511,6 +1550,7 @@
         }
         if (seq !== modConnectSeq) return;
         updateStreamInfo(channel.root);
+        updateSessionInfo(channel.root);
         const pusher = await discoverModPusher(channel.channelId);
         if (seq !== modConnectSeq) return;
         setModStatus("@" + slug + " に接続中…", false);
@@ -1593,6 +1633,13 @@
 
         state.username = raw;
         saveUsername(raw);
+        state.sessionLive = null;
+        state.sessionStartTs = null;
+        state.sessionViewers = null;
+        sessionNoteEl.textContent = "取得中…";
+        renderSessionInfo();
+        streamTitleEl.textContent = "取得中…";
+        streamCategoryEl.textContent = "—";
         updateAllPopoutUrls();
         modReconnectAttempts = 0;
         connectModFeed();
@@ -1625,12 +1672,6 @@
         }
       });
 
-      // Session info toggle (prototype display, kept as-is for now)
-      toggleLiveBtn.addEventListener("click", function () {
-        state.isLive = !state.isLive;
-        renderSessionInfo();
-      });
-
       // Stream preview controls
       previewPowerBtn.addEventListener("click", function () {
         state.previewOn = !state.previewOn;
@@ -1655,11 +1696,12 @@
         renderModList();
       });
 
-      // Periodic tick for session elapsed time (prototype display)
+      // Periodic tick for session elapsed time
       setInterval(function () {
-        if (!state.isLive) return;
-        state.elapsedSeconds += 1;
-        elapsedTimeEl.textContent = formatDuration(state.elapsedSeconds);
+        if (state.sessionLive && state.sessionStartTs) {
+          elapsedTimeEl.textContent = formatDuration(
+            Math.max(0, Math.floor((Date.now() - state.sessionStartTs) / 1000)));
+        }
       }, 1000);
 
       // Initialize
