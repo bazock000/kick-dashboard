@@ -849,29 +849,100 @@
       flex-shrink: 0;
     }
 
-    /* 5. Moderation Actions (official popout iframe + popout link) */
+    /* 5. Moderation Actions (realtime feed + official popout link) */
     .mod-card {
       margin-bottom: 10px;
     }
 
-    .mod-body {
-      height: min(480px, 65dvh);
-      background-color: var(--bg);
-      position: relative;
+    .mod-status {
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--line);
+      margin: 0;
     }
 
-    .mod-iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
+    .mod-status .is-connected {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .mod-list {
+      height: min(480px, 65dvh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mod-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      align-items: flex-start;
+    }
+
+    .mod-item-icon {
+      flex-shrink: 0;
+      color: var(--fg);
+      margin-top: 2px;
+      display: inline-flex;
+    }
+
+    .mod-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mod-item-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .mod-item-detail {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      margin-top: 2px;
+    }
+
+    .mod-item-actor {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .mod-item-time {
+      flex-shrink: 0;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-top: 3px;
+    }
+
+    .mod-empty {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
     }
 
     .mod-footer {
       padding: 10px 14px;
       border-top: 1px solid var(--line);
       background-color: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .mod-footer-note {
@@ -879,6 +950,7 @@
       font-size: 12px;
       line-height: 1.5;
       color: var(--muted);
+      min-width: 0;
     }
 
     .url-display-value {
@@ -1147,27 +1219,22 @@
           <div class="card-header">
             <span class="card-header-label">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span>MODアクション（公式）</span>
+              <span>MODアクション</span>
             </span>
-            <button type="button" class="btn-ghost-sm" id="mod-reload-btn">再読み込み</button>
+            <button type="button" class="btn-ghost-sm" id="mod-reload-btn">再接続</button>
           </div>
 
-          <p class="chat-mode-note">未ログインの場合は、枠内の「ログイン」ではなく、下の「モデレーション（ポップアウト）」から開いてログインし、戻って「再読み込み」を押してください（枠内でのGoogleログインは403になります）。</p>
+          <p class="mod-status" id="mod-status" role="status">接続準備中…</p>
 
-          <div class="mod-body">
-            <iframe
-              class="mod-iframe"
-              id="mod-iframe"
-              title="KICK 公式 MODアクション"
-              src="https://dashboard.kick.com/popout/kick_creator/mod-actions"
-              loading="lazy"
-            ></iframe>
-          </div>
+          <ul class="mod-list" id="mod-list" aria-live="polite" aria-label="MODアクション一覧">
+            <!-- Rendered by JS -->
+          </ul>
 
           <div class="mod-footer">
-            <p class="mod-footer-note">表示には、このブラウザでKICKにログインしている必要があります。左右の余白をなぞるとページ全体をスクロールできます。</p>
-            <p class="url-display-value" id="mod-url-text">https://dashboard.kick.com/popout/kick_creator/mod-actions</p>
+            <p class="mod-footer-note">このページを開いている間に起きたMODアクションを蓄積表示します（ログイン不要）。過去の公式履歴は下のポップアウトで確認できます。左右の余白をなぞるとページ全体をスクロールできます。</p>
+            <button type="button" class="btn-ghost-sm" id="mod-clear-btn">履歴クリア</button>
           </div>
+          <p class="url-display-value" id="mod-url-text" hidden>https://dashboard.kick.com/popout/kick_creator/mod-actions</p>
         </div>
 
         <a
@@ -1382,8 +1449,10 @@
       const feedDropdownMenu = document.getElementById("feed-dropdown-menu");
       const feedList = document.getElementById("feed-list");
 
-      const modIframe = document.getElementById("mod-iframe");
+      const modStatusEl = document.getElementById("mod-status");
+      const modListEl = document.getElementById("mod-list");
       const modReloadBtn = document.getElementById("mod-reload-btn");
+      const modClearBtn = document.getElementById("mod-clear-btn");
       const modUrlText = document.getElementById("mod-url-text");
       const modPopoutLink = document.getElementById("mod-popout-link");
       const streamInfoPopoutLink = document.getElementById("stream-info-popout-link");
@@ -1467,9 +1536,6 @@
         chatPopoutLink.href = "https://kick.com/popout/" + enc + "/chat";
         modUrlText.textContent = modUrl;
         modPopoutLink.href = modUrl;
-        if (modIframe.getAttribute("src") !== modUrl) {
-          modIframe.src = modUrl;
-        }
         streamInfoPopoutLink.href = "https://dashboard.kick.com/popout/" + enc + "/stream-info";
         channelActionsPopoutLink.href = "https://dashboard.kick.com/popout/" + enc + "/channel-actions";
       }
@@ -1758,6 +1824,378 @@
         });
       }
 
+      // ---- MOD actions realtime feed (public chat websocket, no login) ----
+      const MOD_HISTORY_PREFIX = "kickDashboard.modHistory.";
+      const MOD_FALLBACK_PUSHER = { app_key: "34bf7a0ff419a2a775b9", cluster: "us2" };
+      const MOD_ICONS = {
+        pin: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1z"/></svg>',
+        unpin: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M15 9.34V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0-1.73 1"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h7.76"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+        delete: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+        ban: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/></svg>',
+        unban: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+        clear: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>',
+        settings: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>'
+      };
+      let modHistory = [];
+      let modSocket = null;
+      let modPingTimer = null;
+      let modReconnectTimer = null;
+      let modConnectSeq = 0;
+      let modReconnectAttempts = 0;
+      const modMessageCache = new Map();
+      const modPinnedCache = new Map();
+
+      function modHistoryKey() {
+        return MOD_HISTORY_PREFIX + state.username.toLowerCase();
+      }
+
+      function loadModHistory() {
+        try {
+          const raw = localStorage.getItem(modHistoryKey());
+          const parsed = raw ? JSON.parse(raw) : [];
+          modHistory = Array.isArray(parsed) ? parsed.slice(0, 100) : [];
+        } catch (err) {
+          modHistory = [];
+        }
+      }
+
+      function saveModHistory() {
+        try {
+          localStorage.setItem(modHistoryKey(), JSON.stringify(modHistory.slice(0, 100)));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function formatAgo(ts) {
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 60) return "たった今";
+        if (diffSec < 3600) return Math.floor(diffSec / 60) + "分前";
+        if (diffSec < 86400) return Math.floor(diffSec / 3600) + "時間前";
+        return Math.floor(diffSec / 86400) + "日前";
+      }
+
+      function renderModList() {
+        modListEl.replaceChildren();
+        if (modHistory.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "mod-empty";
+          empty.textContent = "まだMODアクションはありません。ピン留め・削除・BANなどが行われると、ここに表示されます。";
+          modListEl.appendChild(empty);
+          return;
+        }
+        modHistory.forEach(item => {
+          const li = document.createElement("li");
+          li.className = "mod-item";
+          const icon = document.createElement("span");
+          icon.className = "mod-item-icon";
+          icon.innerHTML = MOD_ICONS[item.type] || MOD_ICONS.settings;
+          const body = document.createElement("div");
+          body.className = "mod-item-body";
+          const title = document.createElement("div");
+          title.className = "mod-item-title";
+          title.textContent = item.title;
+          body.appendChild(title);
+          if (item.actor || item.detail) {
+            const detail = document.createElement("div");
+            detail.className = "mod-item-detail";
+            if (item.actor) {
+              const actor = document.createElement("span");
+              actor.className = "mod-item-actor";
+              actor.textContent = item.actor;
+              detail.append(actor, document.createTextNode("による"));
+              if (item.detail) {
+                detail.appendChild(document.createTextNode("　" + item.detail));
+              }
+            } else {
+              detail.textContent = item.detail;
+            }
+            body.appendChild(detail);
+          }
+          const time = document.createElement("span");
+          time.className = "mod-item-time tabular";
+          time.textContent = formatAgo(item.ts);
+          time.title = new Date(item.ts).toLocaleString("ja-JP");
+          li.append(icon, body, time);
+          modListEl.appendChild(li);
+        });
+      }
+
+      function addModItem(type, title, actor, detail, eventId) {
+        if (eventId && modHistory.some(item => item.eid === eventId)) {
+          return;
+        }
+        modHistory.unshift({
+          type: type,
+          title: title,
+          actor: actor || "",
+          detail: detail || "",
+          ts: Date.now(),
+          eid: eventId || ""
+        });
+        modHistory = modHistory.slice(0, 100);
+        saveModHistory();
+        renderModList();
+      }
+
+      function setModStatus(text, connected) {
+        modStatusEl.replaceChildren();
+        if (connected) {
+          const dot = document.createElement("span");
+          dot.className = "is-connected";
+          dot.textContent = "● 接続済み";
+          modStatusEl.append(dot, document.createTextNode("　" + text));
+        } else {
+          modStatusEl.textContent = text;
+        }
+      }
+
+      function modNameOf(obj) {
+        if (!obj || typeof obj !== "object") return "";
+        return obj.username || obj.slug || obj.name || "";
+      }
+
+      function modCleanContent(content) {
+        return String(content || "").replace(/\[emote:\d+:([^\]]+)\]/g, "$1").trim();
+      }
+
+      function handleModEvent(eventName, data) {
+        if (!data || typeof data !== "object") return;
+        if (eventName === "App\\Events\\ChatMessageEvent") {
+          if (data.id) {
+            modMessageCache.set(String(data.id), {
+              sender: modNameOf(data.sender),
+              content: modCleanContent(data.content)
+            });
+            if (modMessageCache.size > 500) {
+              modMessageCache.delete(modMessageCache.keys().next().value);
+            }
+          }
+          return;
+        }
+        if (eventName === "App\\Events\\PinnedMessageCreatedEvent") {
+          const msg = data.message || {};
+          const sender = modNameOf(msg.sender);
+          const content = modCleanContent(msg.content);
+          if (msg.id) {
+            modPinnedCache.set(String(msg.id), { sender: sender, content: content });
+          }
+          const actor = modNameOf(data.pinned_by || data.pinnedBy || data.user);
+          const detail = [sender, content].filter(Boolean).join(": ");
+          addModItem("pin", "ピン留めされたメッセージ", actor, detail, data.id || ("pin-" + (msg.id || "")));
+          return;
+        }
+        if (eventName === "App\\Events\\PinnedMessageDeletedEvent") {
+          const msgId = String((data.message && data.message.id) || data.id || "");
+          const cached = modPinnedCache.get(msgId);
+          const detail = cached ? [cached.sender, cached.content].filter(Boolean).join(": ") : "";
+          const actor = modNameOf(data.deleted_by || data.unpinned_by || data.user);
+          addModItem("unpin", "メッセージの固定解除", actor, detail, "unpin-" + msgId + "-" + Date.now());
+          return;
+        }
+        if (eventName === "App\\Events\\MessageDeletedEvent") {
+          const msgId = String((data.message && data.message.id) || "");
+          const cached = modMessageCache.get(msgId);
+          const detail = cached ? [cached.sender, cached.content].filter(Boolean).join(": ") : "";
+          addModItem("delete", "メッセージ削除", "", detail, data.id || ("del-" + msgId));
+          return;
+        }
+        if (eventName === "App\\Events\\UserBannedEvent") {
+          const target = modNameOf(data.user);
+          const actor = modNameOf(data.banned_by);
+          let title = "BAN";
+          if (data.expires_at) {
+            const until = new Date(data.expires_at);
+            if (!isNaN(until.getTime()) && until.getTime() > Date.now()) {
+              title = "タイムアウト（" + until.toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }) + "まで）";
+            }
+          }
+          addModItem("ban", title, actor, target, data.id || "");
+          return;
+        }
+        if (eventName === "App\\Events\\UserUnbannedEvent") {
+          const target = modNameOf(data.user);
+          const actor = modNameOf(data.unbanned_by || data.banned_by);
+          addModItem("unban", "BAN解除", actor, target, data.id || ("unban-" + target + "-" + Date.now()));
+          return;
+        }
+        if (eventName === "App\\Events\\ChatroomClearEvent") {
+          addModItem("clear", "チャットクリア", "", "", "clear-" + Date.now());
+          return;
+        }
+        if (eventName === "App\\Events\\ChatroomUpdatedEvent") {
+          addModItem("settings", "チャット設定変更", "", "", "chatroom-updated-" + Date.now());
+        }
+      }
+
+      async function modFetchJson(url, options) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        try {
+          const res = await fetch(url, Object.assign({ signal: controller.signal }, options || {}));
+          if (!res.ok) {
+            throw new Error("HTTP " + res.status);
+          }
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function resolveModChannel(slug) {
+        const urls = [
+          "https://kick.com/api/v2/channels/" + encodeURIComponent(slug),
+          "https://web.kick.com/api/v1/channels/" + encodeURIComponent(slug)
+        ];
+        let lastError = null;
+        for (const url of urls) {
+          try {
+            const json = await modFetchJson(url, { headers: { "Accept": "application/json" } });
+            const root = json && json.data && typeof json.data === "object" ? json.data : json;
+            const chatroomId = root && root.chatroom && root.chatroom.id;
+            if (chatroomId) {
+              return { channelId: root.id || null, chatroomId: chatroomId };
+            }
+            lastError = new Error("chatroom id not found");
+          } catch (err) {
+            lastError = err;
+          }
+        }
+        throw lastError || new Error("channel lookup failed");
+      }
+
+      async function discoverModPusher(channelId) {
+        if (!channelId) return MOD_FALLBACK_PUSHER;
+        try {
+          const clientId = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+                const r = Math.random() * 16 | 0;
+                return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+              });
+          const json = await modFetchJson(
+            "https://web.kick.com/api/v1/realtime/channels/" + encodeURIComponent(channelId) + "/chat/connection",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify({
+                client: { id: clientId, type: "web" },
+                capabilities: { accepted_providers: [{ provider: "pusher" }] }
+              })
+            }
+          );
+          const connections = (json && json.data && json.data.connections) || [];
+          const pusher = connections.find(c => c && c.provider === "pusher" && c.credentials);
+          if (pusher && pusher.credentials.app_key) {
+            return {
+              app_key: pusher.credentials.app_key,
+              cluster: pusher.credentials.cluster || "us2"
+            };
+          }
+        } catch (err) {
+          // Fall through to the built-in public configuration
+        }
+        return MOD_FALLBACK_PUSHER;
+      }
+
+      function scheduleModReconnect(seq) {
+        if (seq !== modConnectSeq) return;
+        modReconnectAttempts += 1;
+        const delay = Math.min(30000, 5000 * modReconnectAttempts);
+        setModStatus("接続が切れました。" + Math.round(delay / 1000) + "秒後に再接続します…", false);
+        clearTimeout(modReconnectTimer);
+        modReconnectTimer = setTimeout(() => {
+          if (seq === modConnectSeq) connectModFeed();
+        }, delay);
+      }
+
+      async function connectModFeed() {
+        const seq = ++modConnectSeq;
+        clearTimeout(modReconnectTimer);
+        clearInterval(modPingTimer);
+        if (modSocket) {
+          try { modSocket.close(); } catch (err) { /* ignore */ }
+          modSocket = null;
+        }
+        loadModHistory();
+        renderModList();
+        const slug = state.username;
+        setModStatus("@" + slug + " のチャンネル情報を取得中…", false);
+        let channel;
+        try {
+          channel = await resolveModChannel(slug);
+        } catch (err) {
+          if (seq !== modConnectSeq) return;
+          setModStatus("チャンネル情報を取得できませんでした（ユーザー名・通信を確認して「再接続」を押してください）", false);
+          return;
+        }
+        if (seq !== modConnectSeq) return;
+        const pusher = await discoverModPusher(channel.channelId);
+        if (seq !== modConnectSeq) return;
+        setModStatus("@" + slug + " に接続中…", false);
+        const wsUrl = "wss://ws-" + pusher.cluster + ".pusher.com/app/" + pusher.app_key +
+          "?protocol=7&client=js&version=8.4.0&flash=false";
+        let socket;
+        try {
+          socket = new WebSocket(wsUrl);
+        } catch (err) {
+          scheduleModReconnect(seq);
+          return;
+        }
+        modSocket = socket;
+        socket.addEventListener("open", () => {
+          if (seq !== modConnectSeq) return;
+          socket.send(JSON.stringify({
+            event: "pusher:subscribe",
+            data: { channel: "chatrooms." + channel.chatroomId + ".v2" }
+          }));
+          clearInterval(modPingTimer);
+          modPingTimer = setInterval(() => {
+            if (socket.readyState === WebSocket.OPEN) {
+              socket.send(JSON.stringify({ event: "pusher:ping", data: {} }));
+            }
+          }, 30000);
+        });
+        socket.addEventListener("message", event => {
+          if (seq !== modConnectSeq) return;
+          let envelope;
+          try {
+            envelope = JSON.parse(event.data);
+          } catch (err) {
+            return;
+          }
+          if (!envelope || !envelope.event) return;
+          if (envelope.event === "pusher:ping") {
+            socket.send(JSON.stringify({ event: "pusher:pong", data: {} }));
+            return;
+          }
+          if (envelope.event === "pusher_internal:subscription_succeeded") {
+            modReconnectAttempts = 0;
+            setModStatus("@" + slug + " のMODアクションを監視中", true);
+            return;
+          }
+          if (envelope.event === "pusher:error") {
+            setModStatus("接続エラーが発生しました。再接続します…", false);
+            try { socket.close(); } catch (err) { /* ignore */ }
+            return;
+          }
+          let data = envelope.data;
+          if (typeof data === "string") {
+            try { data = JSON.parse(data); } catch (err) { return; }
+          }
+          handleModEvent(envelope.event, data);
+        });
+        socket.addEventListener("close", () => {
+          clearInterval(modPingTimer);
+          if (seq === modConnectSeq) {
+            scheduleModReconnect(seq);
+          }
+        });
+        socket.addEventListener("error", () => {
+          try { socket.close(); } catch (err) { /* ignore */ }
+        });
+      }
+
       // Username validation & submit (IME-safe)
       function applyUsername() {
         const raw = usernameInput.value.trim();
@@ -1775,6 +2213,8 @@
         state.username = raw;
         saveUsername(raw);
         updateAllPopoutUrls();
+        modReconnectAttempts = 0;
+        connectModFeed();
         if (state.previewOn) {
           renderPreview();
         }
@@ -1899,9 +2339,16 @@
         feedPauseBtn.textContent = state.feedPaused ? "再開" : "一時停止";
       });
 
-      // MOD actions iframe reload (e.g. after logging in to KICK)
+      // MOD actions realtime feed controls
       modReloadBtn.addEventListener("click", function () {
-        modIframe.src = modPopoutLink.href;
+        modReconnectAttempts = 0;
+        connectModFeed();
+      });
+
+      modClearBtn.addEventListener("click", function () {
+        modHistory = [];
+        saveModHistory();
+        renderModList();
       });
 
       // Periodic tick for elapsed time & mock audio meter
@@ -1934,6 +2381,8 @@
       renderChat();
       renderFeedDropdown();
       renderFeed();
+      connectModFeed();
+      setInterval(renderModList, 60000);
     })();
   </script>
 </body>
