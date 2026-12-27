@@ -388,6 +388,7 @@
       height: min(640px, 75dvh);
       background-color: var(--bg);
       position: relative;
+      overflow: hidden;
     }
 
     .chat-iframe {
@@ -395,6 +396,40 @@
       height: 100%;
       border: 0;
       display: block;
+      transform-origin: top left;
+    }
+
+    .font-size-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .font-size-btn {
+      min-width: 44px;
+      min-height: 38px;
+      padding: 0 8px;
+      background-color: var(--raised);
+      color: var(--fg);
+      border: 1px solid var(--control);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .font-size-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .font-size-value {
+      min-width: 48px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
     }
 
     .scroll-list {
@@ -809,6 +844,11 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               <span>公式チャット</span>
             </span>
+            <div class="font-size-controls" role="group" aria-label="チャット表示倍率">
+              <button type="button" class="font-size-btn" id="chat-zoom-dec" aria-label="チャット表示を小さくする">A-</button>
+              <span class="font-size-value tabular" id="chat-zoom-label" aria-live="polite">100%</span>
+              <button type="button" class="font-size-btn" id="chat-zoom-inc" aria-label="チャット表示を大きくする">A+</button>
+            </div>
           </div>
 
           <div class="chat-body" id="chat-body">
@@ -964,7 +1004,8 @@
         sessionLive: null, // null = unknown yet
         sessionStartTs: null,
         sessionViewers: null,
-        previewOn: true
+        previewOn: true,
+        chatZoom: 100
       };
 
 
@@ -984,6 +1025,9 @@
       const previewContainer = document.getElementById("preview-container");
 
       const chatBody = document.getElementById("chat-body");
+      const chatZoomDecBtn = document.getElementById("chat-zoom-dec");
+      const chatZoomIncBtn = document.getElementById("chat-zoom-inc");
+      const chatZoomLabel = document.getElementById("chat-zoom-label");
       const chatUrlHint = document.getElementById("chat-url-hint");
       const chatPopoutLink = document.getElementById("chat-popout-link");
 
@@ -1115,6 +1159,45 @@
         previewContainer.appendChild(iframe);
       }
 
+      const CHAT_ZOOM_KEY = "kickDashboard.chatZoom";
+      const CHAT_ZOOM_MIN = 80;
+      const CHAT_ZOOM_MAX = 160;
+      const CHAT_ZOOM_STEP = 10;
+
+      function loadStoredChatZoom() {
+        try {
+          const raw = Number(localStorage.getItem(CHAT_ZOOM_KEY));
+          if (Number.isFinite(raw) && raw >= CHAT_ZOOM_MIN && raw <= CHAT_ZOOM_MAX) {
+            return raw;
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+        return 100;
+      }
+
+      function applyChatZoom() {
+        chatZoomLabel.textContent = state.chatZoom + "%";
+        chatZoomDecBtn.disabled = state.chatZoom <= CHAT_ZOOM_MIN;
+        chatZoomIncBtn.disabled = state.chatZoom >= CHAT_ZOOM_MAX;
+        const iframe = chatBody.querySelector(".chat-iframe");
+        if (!iframe) return;
+        const scale = state.chatZoom / 100;
+        iframe.style.width = (100 / scale) + "%";
+        iframe.style.height = (100 / scale) + "%";
+        iframe.style.transform = "scale(" + scale + ")";
+      }
+
+      function setChatZoom(next) {
+        state.chatZoom = Math.min(CHAT_ZOOM_MAX, Math.max(CHAT_ZOOM_MIN, next));
+        try {
+          localStorage.setItem(CHAT_ZOOM_KEY, String(state.chatZoom));
+        } catch (err) {
+          // Ignore storage errors
+        }
+        applyChatZoom();
+      }
+
       function renderChat() {
         chatBody.replaceChildren();
         const iframe = document.createElement("iframe");
@@ -1122,6 +1205,7 @@
         iframe.title = "KICK 公式チャット";
         iframe.src = "https://kick.com/popout/" + encodeURIComponent(state.username) + "/chat";
         chatBody.appendChild(iframe);
+        applyChatZoom();
       }
 
       // ---- MOD actions realtime feed (public chat websocket, no login) ----
@@ -1678,6 +1762,14 @@
         renderPreview();
       });
 
+      chatZoomDecBtn.addEventListener("click", function () {
+        setChatZoom(state.chatZoom - CHAT_ZOOM_STEP);
+      });
+
+      chatZoomIncBtn.addEventListener("click", function () {
+        setChatZoom(state.chatZoom + CHAT_ZOOM_STEP);
+      });
+
       feedClearBtn.addEventListener("click", function () {
         activityHistory = [];
         saveActivityHistory();
@@ -1706,6 +1798,7 @@
 
       // Initialize
       state.username = loadStoredUsername();
+      state.chatZoom = loadStoredChatZoom();
       usernameInput.value = state.username;
       updateAllPopoutUrls();
       renderSessionInfo();
