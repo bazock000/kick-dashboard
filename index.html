@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="KICK.com クリエイター向け モバイルファースト配信管理ダッシュボード">
-  <title>KICK Creator Dashboard (Mobile)</title>
+  <title>KICKクリエイターダッシュボード</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2314171A'/%3E%3Cpath d='M7 5v14M17 5l-7 7 7 7' stroke='%2353FC18' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -336,35 +336,6 @@
       gap: 8px;
     }
 
-    .segmented {
-      display: inline-flex;
-      background-color: var(--bg);
-      border: 1px solid var(--control);
-      border-radius: var(--radius-sm);
-      padding: 3px;
-      gap: 4px;
-    }
-
-    .seg-btn {
-      min-height: 38px;
-      padding: 0 10px;
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      border-radius: 5px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-      white-space: nowrap;
-    }
-
-    .seg-btn[aria-pressed="true"] {
-      background-color: var(--raised);
-      color: var(--fg);
-    }
-
     .preview-frame-wrap {
       position: relative;
       width: 100%;
@@ -380,85 +351,6 @@
       height: 100%;
       border: 0;
       display: block;
-    }
-
-    .preview-mock {
-      width: 100%;
-      height: 100%;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background-color: #080B0D;
-    }
-
-    .preview-mock-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .res-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background-color: var(--surface);
-      border: 1px solid var(--line);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--fg);
-    }
-
-    .preview-mock-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .preview-mock-center span {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .audio-meter-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .audio-meter-label {
-      font-size: 12px;
-      color: var(--muted);
-      min-width: 44px;
-    }
-
-    .audio-meter-track {
-      flex: 1;
-      height: 8px;
-      background-color: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .audio-meter-fill {
-      height: 100%;
-      width: 64%;
-      background-color: var(--info);
-      transition: width 150ms linear;
-    }
-
-    .audio-db {
-      font-size: 12px;
-      color: var(--fg);
-      min-width: 48px;
-      text-align: right;
     }
 
     .preview-off-box {
@@ -518,87 +410,6 @@
       gap: 10px;
     }
 
-    .chat-msg {
-      font-size: var(--chat-font-size);
-      line-height: 1.45;
-      overflow-wrap: anywhere;
-    }
-
-    .chat-time {
-      font-size: max(12px, calc(var(--chat-font-size) - 2px));
-      color: var(--muted);
-      margin-right: 6px;
-    }
-
-    .chat-user {
-      font-weight: 700;
-      color: var(--info);
-      margin-right: 6px;
-    }
-
-    .chat-user.is-mod {
-      color: var(--warn);
-    }
-
-    .chat-text {
-      color: var(--fg);
-    }
-
-    .font-size-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .font-size-btn {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 8px;
-      background-color: var(--raised);
-      color: var(--fg);
-      border: 1px solid var(--control);
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .font-size-btn:active:not(:disabled) {
-      background-color: var(--line);
-    }
-
-    .font-size-btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
-
-    .font-size-value {
-      min-width: 36px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .chat-mode-note {
-      padding: 8px 14px;
-      font-size: 12px;
-      color: var(--muted);
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--line);
-      margin: 0;
-    }
-
-    .chat-mode-note[hidden] {
-      display: none;
-    }
-
     .chat-footer {
       padding: 10px 14px;
       border-top: 1px solid var(--line);
@@ -638,143 +449,6 @@
     /* 4. Activity Feed */
     .feed-card {
       overflow: visible;
-    }
-
-    .feed-filter-wrap {
-      position: relative;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--line);
-      background-color: var(--surface);
-      border-radius: var(--radius-md) var(--radius-md) 0 0;
-    }
-
-    .feed-dropdown-btn {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
-      background-color: var(--bg);
-      color: var(--fg);
-      border: 1px solid var(--control);
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-    }
-
-    .feed-dropdown-btn:active {
-      background-color: var(--raised);
-    }
-
-    .feed-dropdown-btn-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .feed-dropdown-summary {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .feed-dropdown-chevron {
-      flex-shrink: 0;
-      color: var(--muted);
-      transition: transform 150ms ease;
-    }
-
-    .feed-dropdown-btn[aria-expanded="true"] .feed-dropdown-chevron {
-      transform: rotate(180deg);
-    }
-
-    .feed-dropdown-menu {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      top: calc(100% - 4px);
-      z-index: 50;
-      background-color: var(--surface);
-      border: 1px solid var(--control);
-      border-radius: var(--radius-sm);
-      padding: 6px;
-      max-height: min(360px, 55dvh);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-    }
-
-    .feed-dropdown-menu[hidden] {
-      display: none;
-    }
-
-    .feed-option {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 10px;
-      background: transparent;
-      color: var(--fg);
-      border: 0;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
-    }
-
-    .feed-option:hover,
-    .feed-option:focus-visible {
-      background-color: var(--raised);
-    }
-
-    .feed-option-divider {
-      height: 1px;
-      background-color: var(--line);
-      margin: 4px 6px;
-    }
-
-    .feed-checkbox {
-      width: 20px;
-      height: 20px;
-      border-radius: 4px;
-      border: 1.5px solid var(--control);
-      background-color: var(--bg);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--onaccent);
-    }
-
-    .feed-option[aria-checked="true"] .feed-checkbox {
-      background-color: var(--fg);
-      border-color: var(--fg);
-      color: var(--bg);
-    }
-
-    .feed-option[aria-checked="mixed"] .feed-checkbox {
-      background-color: var(--raised);
-      border-color: var(--fg);
-      color: var(--fg);
-    }
-
-    .feed-option-label {
-      min-width: 0;
-      overflow-wrap: anywhere;
     }
 
     .feed-body {
@@ -1046,9 +720,9 @@
       <div class="top-title-row">
         <h1 class="app-title">
           <span class="brand-mark" aria-hidden="true">K</span>
-          <span>KICK クリエイター管理</span>
+          <span>KICKクリエイターダッシュボード</span>
         </h1>
-        <span class="field-hint tabular" id="active-user-pill">@kick_creator</span>
+        <span class="field-hint tabular" id="active-user-pill">@araki-sigeru</span>
       </div>
 
       <form class="username-form" id="username-form" novalidate>
@@ -1062,7 +736,7 @@
             autocomplete="username"
             autocapitalize="none"
             spellcheck="false"
-            value="kick_creator"
+            value="araki-sigeru"
             aria-describedby="username-hint username-error"
             aria-invalid="false"
           >
@@ -1113,10 +787,6 @@
         <div class="section-header">
           <h2 class="section-title" id="heading-preview">ストリームプレビュー</h2>
           <div class="preview-controls">
-            <div class="segmented" role="group" aria-label="プレビュー表示モード">
-              <button type="button" class="seg-btn" id="preview-mode-mock" aria-pressed="true">モック</button>
-              <button type="button" class="seg-btn" id="preview-mode-live" aria-pressed="false">公式</button>
-            </div>
             <button type="button" class="btn-ghost-sm" id="preview-power-btn" aria-pressed="true">表示 ON</button>
           </div>
         </div>
@@ -1132,36 +802,26 @@
       <section class="section" id="chat" aria-labelledby="heading-chat">
         <div class="section-header">
           <h2 class="section-title" id="heading-chat">チャット</h2>
-          <div class="segmented" role="group" aria-label="チャット表示切替">
-            <button type="button" class="seg-btn" id="chat-mode-mock" aria-pressed="true">モック</button>
-            <button type="button" class="seg-btn" id="chat-mode-live" aria-pressed="false">公式 iframe</button>
-          </div>
         </div>
 
         <div class="card">
           <div class="card-header">
             <span class="card-header-label">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <span id="chat-header-mode">モックチャット</span>
+              <span>公式チャット</span>
             </span>
-            <div class="font-size-controls" role="group" aria-label="チャット文字サイズ">
-              <button type="button" class="font-size-btn" id="chat-font-dec" aria-label="チャットの文字サイズを小さくする">A-</button>
-              <span class="font-size-value tabular" id="chat-font-size-label" aria-live="polite">14px</span>
-              <button type="button" class="font-size-btn" id="chat-font-inc" aria-label="チャットの文字サイズを大きくする">A+</button>
-            </div>
           </div>
-          <p class="chat-mode-note" id="chat-font-note" hidden>公式 iframe 内は外部ドメイン制限のため文字サイズ変更できません</p>
 
           <div class="chat-body" id="chat-body">
             <!-- Rendered by JS -->
           </div>
 
           <div class="chat-footer">
-            <span class="gutter-hint" id="chat-url-hint">popout/kick_creator/chat</span>
+            <span class="gutter-hint" id="chat-url-hint">popout/araki-sigeru/chat</span>
             <a
               id="chat-popout-link"
               class="inline-link"
-              href="https://kick.com/popout/kick_creator/chat"
+              href="https://kick.com/popout/araki-sigeru/chat"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -1176,35 +836,17 @@
       <section class="section" id="activity-feed" aria-labelledby="heading-activity">
         <div class="section-header">
           <h2 class="section-title" id="heading-activity">アクティビティフィード</h2>
-          <button type="button" class="btn-ghost-sm" id="feed-pause-btn" aria-pressed="false">一時停止</button>
+          <button type="button" class="btn-ghost-sm" id="feed-clear-btn">履歴クリア</button>
         </div>
 
         <div class="card feed-card">
-          <div class="feed-filter-wrap">
-            <button
-              type="button"
-              class="feed-dropdown-btn"
-              id="feed-dropdown-btn"
-              aria-haspopup="true"
-              aria-expanded="false"
-              aria-controls="feed-dropdown-menu"
-            >
-              <span class="feed-dropdown-btn-left">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
-                <span class="feed-dropdown-summary" id="feed-dropdown-summary">すべて表示 (10項目)</span>
-              </span>
-              <svg class="feed-dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-
-            <div class="feed-dropdown-menu" id="feed-dropdown-menu" role="group" aria-label="アクティビティ表示項目" hidden>
-              <!-- Rendered by JS -->
-            </div>
-          </div>
-
           <div class="feed-body">
-            <ul class="scroll-list" id="feed-list" aria-live="polite">
+            <ul class="scroll-list" id="feed-list" aria-live="polite" aria-label="アクティビティ一覧">
               <!-- Rendered by JS -->
             </ul>
+          </div>
+          <div class="mod-footer">
+            <p class="mod-footer-note">サブスク・ギフトサブ・レイドを、このページを開いている間に蓄積表示します。</p>
           </div>
         </div>
       </section>
@@ -1234,13 +876,13 @@
             <p class="mod-footer-note">このページを開いている間に起きたMODアクションを蓄積表示します（ログイン不要）。過去の公式履歴は下のポップアウトで確認できます。左右の余白をなぞるとページ全体をスクロールできます。</p>
             <button type="button" class="btn-ghost-sm" id="mod-clear-btn">履歴クリア</button>
           </div>
-          <p class="url-display-value" id="mod-url-text" hidden>https://dashboard.kick.com/popout/kick_creator/mod-actions</p>
+          <p class="url-display-value" id="mod-url-text" hidden>https://dashboard.kick.com/popout/araki-sigeru/mod-actions</p>
         </div>
 
         <a
           id="mod-popout-link"
           class="popout-btn"
-          href="https://dashboard.kick.com/popout/kick_creator/mod-actions"
+          href="https://dashboard.kick.com/popout/araki-sigeru/mod-actions"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -1261,12 +903,12 @@
         <div class="card stream-info-card">
           <div>
             <span class="info-row-label">配信タイトル</span>
-            <div class="info-row-value" id="current-stream-title">深夜のランクマッチ雑談 / 初見さん歓迎</div>
+            <div class="info-row-value" id="current-stream-title">取得中…</div>
           </div>
           <div>
             <span class="info-row-label">カテゴリー</span>
             <div>
-              <span class="category-pill" id="current-stream-category">Just Chatting</span>
+              <span class="category-pill" id="current-stream-category">—</span>
             </div>
           </div>
         </div>
@@ -1274,7 +916,7 @@
         <a
           id="stream-info-popout-link"
           class="popout-btn"
-          href="https://dashboard.kick.com/popout/kick_creator/stream-info"
+          href="https://dashboard.kick.com/popout/araki-sigeru/stream-info"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -1295,7 +937,7 @@
         <a
           id="channel-actions-popout-link"
           class="popout-btn"
-          href="https://dashboard.kick.com/popout/kick_creator/channel-actions"
+          href="https://dashboard.kick.com/popout/araki-sigeru/channel-actions"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -1314,106 +956,18 @@
       "use strict";
 
       const STORAGE_KEY = "kickDashboard.username";
-      const FONT_SIZE_KEY = "kickDashboard.chatFontSize";
-      const FEED_FILTER_KEY = "kickDashboard.feedFilters";
       const USERNAME_RE = /^[A-Za-z0-9_-]{1,25}$/;
-      const DEFAULT_USERNAME = "kick_creator";
-      const MIN_CHAT_FONT = 12;
-      const MAX_CHAT_FONT = 24;
-      const CHAT_FONT_STEP = 2;
+      const DEFAULT_USERNAME = "araki-sigeru";
 
-      const FEED_CATEGORIES = [
-        {
-          id: "follow",
-          label: "フォロワー",
-          svg: '<svg class="feed-icon follow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>'
-        },
-        {
-          id: "gift_sub",
-          label: "ギフト購読",
-          svg: '<svg class="feed-icon gift_sub" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'
-        },
-        {
-          id: "raid",
-          label: "レイド",
-          svg: '<svg class="feed-icon raid" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
-        },
-        {
-          id: "sub",
-          label: "サブスクライバー",
-          svg: '<svg class="feed-icon sub" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
-        },
-        {
-          id: "reward",
-          label: "報酬",
-          svg: '<svg class="feed-icon reward" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'
-        },
-        {
-          id: "follower_goal",
-          label: "目標フォロワー数",
-          svg: '<svg class="feed-icon follower_goal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
-        },
-        {
-          id: "sub_goal",
-          label: "サブスク目標",
-          svg: '<svg class="feed-icon sub_goal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>'
-        },
-        {
-          id: "kicks_goal",
-          label: "KICKs ゴール",
-          svg: '<svg class="feed-icon kicks_goal" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>'
-        },
-        {
-          id: "engagement",
-          label: "チャンネルエンゲージメント",
-          svg: '<svg class="feed-icon engagement" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
-        },
-        {
-          id: "first_chat",
-          label: "初チャット勢",
-          svg: '<svg class="feed-icon first_chat" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
-        }
-      ];
-
-      const ALL_FEED_IDS = FEED_CATEGORIES.map(c => c.id);
-      const FEED_CATEGORY_MAP = Object.fromEntries(FEED_CATEGORIES.map(c => [c.id, c]));
 
       const state = {
         username: DEFAULT_USERNAME,
         isLive: true,
         elapsedSeconds: 6138, // 01:42:18
         viewers: 1284,
-        previewOn: true,
-        previewMode: "mock", // "mock" | "live"
-        chatMode: "mock",    // "mock" | "live"
-        chatFontSize: 14,
-        feedSelected: new Set(ALL_FEED_IDS),
-        feedMenuOpen: false,
-        feedPaused: false
+        previewOn: true
       };
 
-      const mockMessages = [
-        { time: "01:40", user: "ren_jp", mod: false, text: "こんばんは！今日も配信待ってました" },
-        { time: "01:40", user: "mod_kaito", mod: true, text: "初見さんもゆっくりしていってください" },
-        { time: "01:41", user: "yuna_22", mod: false, text: "マイク音質めちゃくちゃクリアですね" },
-        { time: "01:41", user: "sora_fps", mod: false, text: "今日のランクどこまで上げますか？" },
-        { time: "01:42", user: "taka_gg", mod: false, text: "ナイスプレイ！！今の反応すごい" },
-        { time: "01:42", user: "miki_ch", mod: false, text: "スマホから視聴中です！" },
-        { time: "01:42", user: "haru_09", mod: false, text: "GG！" }
-      ];
-
-      const mockActivities = [
-        { id: 1, type: "sub", user: "taka_gg", detail: "が新規サブスク登録 (Tier 1)", ago: "1分前" },
-        { id: 2, type: "follow", user: "miki_ch", detail: "がチャンネルをフォローしました", ago: "2分前" },
-        { id: 3, type: "gift_sub", user: "sora_fps", detail: "が 5 サブスクギフトを贈りました", ago: "4分前" },
-        { id: 4, type: "raid", user: "kuro_live", detail: "が 42 人でレイドしました", ago: "5分前" },
-        { id: 5, type: "first_chat", user: "ao_chan", detail: "が初めてチャットを送信しました", ago: "6分前" },
-        { id: 6, type: "reward", user: "yuna_22", detail: "が報酬「BGMリクエスト」を引き換えました", ago: "8分前" },
-        { id: 7, type: "follower_goal", user: "目標達成", detail: "フォロワー 1,500 人に到達 (100%)", ago: "10分前" },
-        { id: 8, type: "sub_goal", user: "進捗更新", detail: "サブスク目標 48 / 50 (96%)", ago: "12分前" },
-        { id: 9, type: "kicks_goal", user: "ren_jp", detail: "が 100 KICKs を贈りゴールに近づきました", ago: "15分前" },
-        { id: 10, type: "engagement", user: "配信統計", detail: "過去10分のチャット勢いが上昇中です", ago: "18分前" }
-      ];
 
       // Elements
       const usernameForm = document.getElementById("username-form");
@@ -1427,27 +981,17 @@
       const elapsedTimeEl = document.getElementById("elapsed-time");
       const viewerCountEl = document.getElementById("viewer-count");
 
-      const previewModeMockBtn = document.getElementById("preview-mode-mock");
-      const previewModeLiveBtn = document.getElementById("preview-mode-live");
       const previewPowerBtn = document.getElementById("preview-power-btn");
       const previewContainer = document.getElementById("preview-container");
 
-      const chatModeMockBtn = document.getElementById("chat-mode-mock");
-      const chatModeLiveBtn = document.getElementById("chat-mode-live");
-      const chatHeaderMode = document.getElementById("chat-header-mode");
-      const chatFontDecBtn = document.getElementById("chat-font-dec");
-      const chatFontIncBtn = document.getElementById("chat-font-inc");
-      const chatFontSizeLabel = document.getElementById("chat-font-size-label");
-      const chatFontNote = document.getElementById("chat-font-note");
       const chatBody = document.getElementById("chat-body");
       const chatUrlHint = document.getElementById("chat-url-hint");
       const chatPopoutLink = document.getElementById("chat-popout-link");
 
-      const feedPauseBtn = document.getElementById("feed-pause-btn");
-      const feedDropdownBtn = document.getElementById("feed-dropdown-btn");
-      const feedDropdownSummary = document.getElementById("feed-dropdown-summary");
-      const feedDropdownMenu = document.getElementById("feed-dropdown-menu");
+      const feedClearBtn = document.getElementById("feed-clear-btn");
       const feedList = document.getElementById("feed-list");
+      const streamTitleEl = document.getElementById("current-stream-title");
+      const streamCategoryEl = document.getElementById("current-stream-category");
 
       const modStatusEl = document.getElementById("mod-status");
       const modListEl = document.getElementById("mod-list");
@@ -1478,49 +1022,6 @@
         }
       }
 
-      function loadStoredChatFontSize() {
-        try {
-          const raw = Number(localStorage.getItem(FONT_SIZE_KEY));
-          if (Number.isFinite(raw) && raw >= MIN_CHAT_FONT && raw <= MAX_CHAT_FONT && raw % 2 === 0) {
-            return raw;
-          }
-        } catch (err) {
-          // Ignore storage errors
-        }
-        return 14;
-      }
-
-      function saveChatFontSize(size) {
-        try {
-          localStorage.setItem(FONT_SIZE_KEY, String(size));
-        } catch (err) {
-          // Ignore storage errors
-        }
-      }
-
-      function loadStoredFeedFilters() {
-        try {
-          const raw = localStorage.getItem(FEED_FILTER_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-              return new Set(parsed.filter(id => ALL_FEED_IDS.includes(id)));
-            }
-          }
-        } catch (err) {
-          // Ignore storage errors
-        }
-        return new Set(ALL_FEED_IDS);
-      }
-
-      function saveFeedFilters() {
-        try {
-          localStorage.setItem(FEED_FILTER_KEY, JSON.stringify(Array.from(state.feedSelected)));
-        } catch (err) {
-          // Ignore storage errors
-        }
-      }
-
       function formatDuration(totalSec) {
         const h = Math.floor(totalSec / 3600);
         const m = Math.floor((totalSec % 3600) / 60);
@@ -1538,15 +1039,6 @@
         modPopoutLink.href = modUrl;
         streamInfoPopoutLink.href = "https://dashboard.kick.com/popout/" + enc + "/stream-info";
         channelActionsPopoutLink.href = "https://dashboard.kick.com/popout/" + enc + "/channel-actions";
-      }
-
-      function updateChatFontControls() {
-        document.documentElement.style.setProperty("--chat-font-size", state.chatFontSize + "px");
-        chatFontSizeLabel.textContent = state.chatFontSize + "px";
-        const isLiveIframe = state.chatMode === "live";
-        chatFontDecBtn.disabled = isLiveIframe || state.chatFontSize <= MIN_CHAT_FONT;
-        chatFontIncBtn.disabled = isLiveIframe || state.chatFontSize >= MAX_CHAT_FONT;
-        chatFontNote.hidden = !isLiveIframe;
       }
 
       function renderSessionInfo() {
@@ -1567,11 +1059,7 @@
       function renderPreview() {
         previewPowerBtn.setAttribute("aria-pressed", String(state.previewOn));
         previewPowerBtn.textContent = state.previewOn ? "表示 ON" : "表示 OFF";
-        previewModeMockBtn.setAttribute("aria-pressed", String(state.previewMode === "mock"));
-        previewModeLiveBtn.setAttribute("aria-pressed", String(state.previewMode === "live"));
-
         previewContainer.replaceChildren();
-
         if (!state.previewOn) {
           const offBox = document.createElement("div");
           offBox.className = "preview-off-box";
@@ -1581,247 +1069,21 @@
           previewContainer.appendChild(offBox);
           return;
         }
-
-        if (state.previewMode === "live") {
-          const iframe = document.createElement("iframe");
-          iframe.className = "preview-iframe";
-          iframe.title = "KICK 公式ストリームプレビュー";
-          iframe.allow = "autoplay; fullscreen";
-          iframe.src = "https://player.kick.com/" + encodeURIComponent(state.username) + "?autoplay=true&muted=true";
-          previewContainer.appendChild(iframe);
-          return;
-        }
-
-        const mock = document.createElement("div");
-        mock.className = "preview-mock";
-
-        const top = document.createElement("div");
-        top.className = "preview-mock-top";
-        const resBadge = document.createElement("span");
-        resBadge.className = "res-badge tabular";
-        resBadge.textContent = state.isLive ? "1080p60" : "OFFLINE";
-        const muteTag = document.createElement("span");
-        muteTag.className = "res-badge";
-        muteTag.textContent = "ミュート開始";
-        top.append(resBadge, muteTag);
-
-        const center = document.createElement("div");
-        center.className = "preview-mock-center";
-        center.innerHTML =
-          '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
-        const centerText = document.createElement("span");
-        centerText.textContent = state.isLive
-          ? "モックモニター (@" + state.username + ")"
-          : "オフライン中";
-        center.appendChild(centerText);
-
-        const meterRow = document.createElement("div");
-        meterRow.className = "audio-meter-row";
-        const meterLabel = document.createElement("span");
-        meterLabel.className = "audio-meter-label";
-        meterLabel.textContent = "音声";
-        const track = document.createElement("div");
-        track.className = "audio-meter-track";
-        const fill = document.createElement("div");
-        fill.className = "audio-meter-fill";
-        fill.id = "mock-audio-fill";
-        fill.style.width = state.isLive ? "64%" : "0%";
-        track.appendChild(fill);
-        const dbEl = document.createElement("span");
-        dbEl.className = "audio-db tabular";
-        dbEl.id = "mock-audio-db";
-        dbEl.textContent = state.isLive ? "-14 dB" : "-∞ dB";
-        meterRow.append(meterLabel, track, dbEl);
-
-        mock.append(top, center, meterRow);
-        previewContainer.appendChild(mock);
+        const iframe = document.createElement("iframe");
+        iframe.className = "preview-iframe";
+        iframe.title = "KICK 公式ストリームプレビュー";
+        iframe.allow = "autoplay; fullscreen";
+        iframe.src = "https://player.kick.com/" + encodeURIComponent(state.username) + "?autoplay=true&muted=true";
+        previewContainer.appendChild(iframe);
       }
 
       function renderChat() {
-        chatModeMockBtn.setAttribute("aria-pressed", String(state.chatMode === "mock"));
-        chatModeLiveBtn.setAttribute("aria-pressed", String(state.chatMode === "live"));
-        chatHeaderMode.textContent = state.chatMode === "mock" ? "モックチャット" : "公式チャット iframe";
-        updateChatFontControls();
-
         chatBody.replaceChildren();
-
-        if (state.chatMode === "live") {
-          const iframe = document.createElement("iframe");
-          iframe.className = "chat-iframe";
-          iframe.title = "KICK 公式チャット";
-          iframe.src = "https://kick.com/popout/" + encodeURIComponent(state.username) + "/chat";
-          chatBody.appendChild(iframe);
-          return;
-        }
-
-        const ul = document.createElement("ul");
-        ul.className = "scroll-list";
-        ul.setAttribute("aria-label", "チャットメッセージ一覧");
-
-        mockMessages.forEach(msg => {
-          const li = document.createElement("li");
-          li.className = "chat-msg";
-
-          const time = document.createElement("span");
-          time.className = "chat-time tabular";
-          time.textContent = msg.time;
-
-          const user = document.createElement("span");
-          user.className = "chat-user" + (msg.mod ? " is-mod" : "");
-          user.textContent = msg.user + ":";
-
-          const text = document.createElement("span");
-          text.className = "chat-text";
-          text.textContent = msg.text;
-
-          li.append(time, user, text);
-          ul.appendChild(li);
-        });
-
-        chatBody.appendChild(ul);
-        ul.scrollTop = ul.scrollHeight;
-      }
-
-      function createCheckSvg(checkedState) {
-        if (checkedState === "true") {
-          return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-        }
-        if (checkedState === "mixed") {
-          return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
-        }
-        return "";
-      }
-
-      function updateFeedDropdownSummary() {
-        const count = state.feedSelected.size;
-        if (count === ALL_FEED_IDS.length) {
-          feedDropdownSummary.textContent = "すべて表示 (" + count + "項目)";
-        } else if (count === 0) {
-          feedDropdownSummary.textContent = "表示項目: なし";
-        } else if (count === 1) {
-          const onlyId = Array.from(state.feedSelected)[0];
-          feedDropdownSummary.textContent = FEED_CATEGORY_MAP[onlyId].label;
-        } else {
-          const firstId = ALL_FEED_IDS.find(id => state.feedSelected.has(id));
-          feedDropdownSummary.textContent = FEED_CATEGORY_MAP[firstId].label + " ほか " + (count - 1) + " 件";
-        }
-      }
-
-      function renderFeedDropdown() {
-        feedDropdownMenu.replaceChildren();
-        const count = state.feedSelected.size;
-        const allState = count === ALL_FEED_IDS.length ? "true" : (count === 0 ? "false" : "mixed");
-
-        const allBtn = document.createElement("button");
-        allBtn.type = "button";
-        allBtn.className = "feed-option";
-        allBtn.setAttribute("role", "menuitemcheckbox");
-        allBtn.setAttribute("aria-checked", allState);
-        allBtn.dataset.feedId = "all";
-        allBtn.innerHTML =
-          '<span class="feed-checkbox">' + createCheckSvg(allState) + '</span>' +
-          '<span class="feed-option-label">すべて</span>';
-        allBtn.addEventListener("click", function () {
-          if (state.feedSelected.size === ALL_FEED_IDS.length) {
-            state.feedSelected.clear();
-          } else {
-            state.feedSelected = new Set(ALL_FEED_IDS);
-          }
-          saveFeedFilters();
-          renderFeedDropdown();
-          renderFeed();
-        });
-        feedDropdownMenu.appendChild(allBtn);
-
-        const divider = document.createElement("div");
-        divider.className = "feed-option-divider";
-        divider.setAttribute("aria-hidden", "true");
-        feedDropdownMenu.appendChild(divider);
-
-        FEED_CATEGORIES.forEach(cat => {
-          const checked = state.feedSelected.has(cat.id) ? "true" : "false";
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "feed-option";
-          btn.setAttribute("role", "menuitemcheckbox");
-          btn.setAttribute("aria-checked", checked);
-          btn.dataset.feedId = cat.id;
-
-          const box = document.createElement("span");
-          box.className = "feed-checkbox";
-          box.innerHTML = createCheckSvg(checked);
-
-          const label = document.createElement("span");
-          label.className = "feed-option-label";
-          label.textContent = cat.label;
-
-          btn.append(box, label);
-          btn.addEventListener("click", function () {
-            if (state.feedSelected.has(cat.id)) {
-              state.feedSelected.delete(cat.id);
-            } else {
-              state.feedSelected.add(cat.id);
-            }
-            saveFeedFilters();
-            renderFeedDropdown();
-            renderFeed();
-          });
-          feedDropdownMenu.appendChild(btn);
-        });
-
-        updateFeedDropdownSummary();
-      }
-
-      function setFeedMenuOpen(open) {
-        state.feedMenuOpen = open;
-        feedDropdownBtn.setAttribute("aria-expanded", String(open));
-        feedDropdownMenu.hidden = !open;
-      }
-
-      function renderFeed() {
-        feedList.replaceChildren();
-        const items = mockActivities.filter(item => state.feedSelected.has(item.type));
-
-        if (items.length === 0) {
-          const empty = document.createElement("li");
-          empty.className = "gutter-hint";
-          empty.textContent = state.feedSelected.size === 0
-            ? "上のプルダウンから表示項目を選択してください。"
-            : "該当するアクティビティはありません。";
-          feedList.appendChild(empty);
-          return;
-        }
-
-        items.forEach(item => {
-          const meta = FEED_CATEGORY_MAP[item.type];
-          const li = document.createElement("li");
-          li.className = "feed-item";
-
-          const main = document.createElement("div");
-          main.className = "feed-item-main";
-          main.innerHTML = meta.svg;
-
-          const content = document.createElement("div");
-          content.className = "feed-content";
-
-          const badge = document.createElement("span");
-          badge.className = "feed-type-label " + item.type;
-          badge.textContent = meta.label;
-
-          const detail = document.createElement("div");
-          detail.className = "feed-detail";
-          detail.textContent = item.user + " " + item.detail;
-
-          content.append(badge, detail);
-          main.appendChild(content);
-
-          const time = document.createElement("span");
-          time.className = "feed-time tabular";
-          time.textContent = item.ago;
-
-          li.append(main, time);
-          feedList.appendChild(li);
-        });
+        const iframe = document.createElement("iframe");
+        iframe.className = "chat-iframe";
+        iframe.title = "KICK 公式チャット";
+        iframe.src = "https://kick.com/popout/" + encodeURIComponent(state.username) + "/chat";
+        chatBody.appendChild(iframe);
       }
 
       // ---- MOD actions realtime feed (public chat websocket, no login) ----
@@ -1837,6 +1099,13 @@
         settings: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>'
       };
       let modHistory = [];
+      let activityHistory = [];
+      const ACTIVITY_HISTORY_PREFIX = "kickDashboard.activityHistory.";
+      const ACTIVITY_ICONS = {
+        sub: '<svg class="feed-icon sub" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        gift_sub: '<svg class="feed-icon gift_sub" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+        raid: '<svg class="feed-icon raid" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+      };
       let modSocket = null;
       let modPingTimer = null;
       let modReconnectTimer = null;
@@ -1864,6 +1133,94 @@
           localStorage.setItem(modHistoryKey(), JSON.stringify(modHistory.slice(0, 100)));
         } catch (err) {
           // Ignore storage errors
+        }
+      }
+
+      function activityHistoryKey() {
+        return ACTIVITY_HISTORY_PREFIX + state.username.toLowerCase();
+      }
+
+      function loadActivityHistory() {
+        try {
+          const raw = localStorage.getItem(activityHistoryKey());
+          const parsed = raw ? JSON.parse(raw) : [];
+          activityHistory = Array.isArray(parsed) ? parsed.slice(0, 100) : [];
+        } catch (err) {
+          activityHistory = [];
+        }
+      }
+
+      function saveActivityHistory() {
+        try {
+          localStorage.setItem(activityHistoryKey(), JSON.stringify(activityHistory.slice(0, 100)));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function renderActivityList() {
+        feedList.replaceChildren();
+        if (activityHistory.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "mod-empty";
+          empty.textContent = "まだアクティビティはありません。サブスク・ギフト・レイドがあると、ここに表示されます。";
+          feedList.appendChild(empty);
+          return;
+        }
+        activityHistory.forEach(item => {
+          const li = document.createElement("li");
+          li.className = "mod-item";
+          const icon = document.createElement("span");
+          icon.className = "mod-item-icon";
+          icon.innerHTML = ACTIVITY_ICONS[item.type] || ACTIVITY_ICONS.sub;
+          const body = document.createElement("div");
+          body.className = "mod-item-body";
+          const title = document.createElement("div");
+          title.className = "mod-item-title";
+          title.textContent = item.title;
+          body.appendChild(title);
+          if (item.detail) {
+            const detail = document.createElement("div");
+            detail.className = "mod-item-detail";
+            detail.textContent = item.detail;
+            body.appendChild(detail);
+          }
+          const time = document.createElement("span");
+          time.className = "mod-item-time tabular";
+          time.textContent = formatAgo(item.ts);
+          time.title = new Date(item.ts).toLocaleString("ja-JP");
+          li.append(icon, body, time);
+          feedList.appendChild(li);
+        });
+      }
+
+      function addActivityItem(type, title, detail) {
+        activityHistory.unshift({ type: type, title: title, detail: detail || "", ts: Date.now() });
+        activityHistory = activityHistory.slice(0, 100);
+        saveActivityHistory();
+        renderActivityList();
+      }
+
+      function updateStreamInfo(root) {
+        if (!root || typeof root !== "object") return;
+        const live = root.livestream;
+        if (live && typeof live === "object") {
+          streamTitleEl.textContent = live.session_title || live.title || "（タイトルなし）";
+          const cats = live.categories;
+          streamCategoryEl.textContent =
+            (Array.isArray(cats) && cats[0] && cats[0].name) || "—";
+        } else {
+          streamTitleEl.textContent = "オフライン中";
+          streamCategoryEl.textContent = "—";
+        }
+      }
+
+      async function refreshStreamInfo() {
+        try {
+          const channel = await resolveModChannel(state.username);
+          updateStreamInfo(channel.root);
+        } catch (err) {
+          // Keep the last shown values
         }
       }
 
@@ -1973,6 +1330,24 @@
           }
           return;
         }
+        if (eventName === "App\\Events\\SubscriptionEvent") {
+          const months = Number(data.months) || 0;
+          addActivityItem("sub", "サブスク登録",
+            (data.username || "") + (months > 1 ? "（" + months + "か月目）" : ""));
+          return;
+        }
+        if (eventName === "App\\Events\\GiftedSubscriptionsEvent") {
+          const gifted = Array.isArray(data.gifted_usernames) ? data.gifted_usernames : [];
+          addActivityItem("gift_sub", "ギフトサブスク " + gifted.length + "件",
+            (data.gifter_username || "") + (gifted.length ? " → " + gifted.join(", ") : ""));
+          return;
+        }
+        if (eventName === "App\\Events\\StreamHostEvent") {
+          const viewers = data.number_viewers || data.viewer_count || "";
+          addActivityItem("raid", "レイド",
+            (data.host_username || "") + (viewers ? "（" + viewers + "人）" : ""));
+          return;
+        }
         if (eventName === "App\\Events\\PinnedMessageCreatedEvent") {
           const msg = data.message || {};
           const sender = modNameOf(msg.sender);
@@ -2057,7 +1432,7 @@
             const root = json && json.data && typeof json.data === "object" ? json.data : json;
             const chatroomId = root && root.chatroom && root.chatroom.id;
             if (chatroomId) {
-              return { channelId: root.id || null, chatroomId: chatroomId };
+              return { channelId: root.id || null, chatroomId: chatroomId, root: root };
             }
             lastError = new Error("chatroom id not found");
           } catch (err) {
@@ -2122,6 +1497,8 @@
         }
         loadModHistory();
         renderModList();
+        loadActivityHistory();
+        renderActivityList();
         const slug = state.username;
         setModStatus("@" + slug + " のチャンネル情報を取得中…", false);
         let channel;
@@ -2133,6 +1510,7 @@
           return;
         }
         if (seq !== modConnectSeq) return;
+        updateStreamInfo(channel.root);
         const pusher = await discoverModPusher(channel.channelId);
         if (seq !== modConnectSeq) return;
         setModStatus("@" + slug + " に接続中…", false);
@@ -2221,9 +1599,7 @@
         if (state.previewOn) {
           renderPreview();
         }
-        if (state.chatMode === "live") {
-          renderChat();
-        }
+        renderChat();
       }
 
       usernameForm.addEventListener("submit", function (e) {
@@ -2249,97 +1625,22 @@
         }
       });
 
-      // Session info toggle (for prototype verification)
+      // Session info toggle (prototype display, kept as-is for now)
       toggleLiveBtn.addEventListener("click", function () {
         state.isLive = !state.isLive;
         renderSessionInfo();
-        if (state.previewOn && state.previewMode === "mock") {
-          renderPreview();
-        }
       });
 
       // Stream preview controls
-      previewModeMockBtn.addEventListener("click", function () {
-        if (state.previewMode !== "mock") {
-          state.previewMode = "mock";
-          renderPreview();
-        }
-      });
-
-      previewModeLiveBtn.addEventListener("click", function () {
-        if (state.previewMode !== "live") {
-          state.previewMode = "live";
-          renderPreview();
-        }
-      });
-
       previewPowerBtn.addEventListener("click", function () {
         state.previewOn = !state.previewOn;
         renderPreview();
       });
 
-      // Chat controls
-      chatModeMockBtn.addEventListener("click", function () {
-        if (state.chatMode !== "mock") {
-          state.chatMode = "mock";
-          renderChat();
-        }
-      });
-
-      chatModeLiveBtn.addEventListener("click", function () {
-        if (state.chatMode !== "live") {
-          state.chatMode = "live";
-          renderChat();
-        }
-      });
-
-      chatFontDecBtn.addEventListener("click", function () {
-        if (state.chatMode === "live") return;
-        const next = Math.max(MIN_CHAT_FONT, state.chatFontSize - CHAT_FONT_STEP);
-        if (next !== state.chatFontSize) {
-          state.chatFontSize = next;
-          saveChatFontSize(next);
-          updateChatFontControls();
-        }
-      });
-
-      chatFontIncBtn.addEventListener("click", function () {
-        if (state.chatMode === "live") return;
-        const next = Math.min(MAX_CHAT_FONT, state.chatFontSize + CHAT_FONT_STEP);
-        if (next !== state.chatFontSize) {
-          state.chatFontSize = next;
-          saveChatFontSize(next);
-          updateChatFontControls();
-        }
-      });
-
-      // Activity feed dropdown & pause
-      feedDropdownBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        setFeedMenuOpen(!state.feedMenuOpen);
-      });
-
-      feedDropdownMenu.addEventListener("click", function (e) {
-        e.stopPropagation();
-      });
-
-      document.addEventListener("click", function (e) {
-        if (state.feedMenuOpen && !feedDropdownMenu.contains(e.target) && !feedDropdownBtn.contains(e.target)) {
-          setFeedMenuOpen(false);
-        }
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && state.feedMenuOpen) {
-          setFeedMenuOpen(false);
-          feedDropdownBtn.focus();
-        }
-      });
-
-      feedPauseBtn.addEventListener("click", function () {
-        state.feedPaused = !state.feedPaused;
-        feedPauseBtn.setAttribute("aria-pressed", String(state.feedPaused));
-        feedPauseBtn.textContent = state.feedPaused ? "再開" : "一時停止";
+      feedClearBtn.addEventListener("click", function () {
+        activityHistory = [];
+        saveActivityHistory();
+        renderActivityList();
       });
 
       // MOD actions realtime feed controls
@@ -2354,38 +1655,26 @@
         renderModList();
       });
 
-      // Periodic tick for elapsed time & mock audio meter
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Periodic tick for session elapsed time (prototype display)
       setInterval(function () {
         if (!state.isLive) return;
         state.elapsedSeconds += 1;
         elapsedTimeEl.textContent = formatDuration(state.elapsedSeconds);
-
-        if (!prefersReducedMotion && state.previewOn && state.previewMode === "mock") {
-          const fill = document.getElementById("mock-audio-fill");
-          const dbEl = document.getElementById("mock-audio-db");
-          if (fill && dbEl) {
-            const pct = 45 + Math.floor(Math.random() * 35);
-            const db = -24 + Math.round((pct / 100) * 18);
-            fill.style.width = pct + "%";
-            dbEl.textContent = db + " dB";
-          }
-        }
       }, 1000);
 
       // Initialize
       state.username = loadStoredUsername();
-      state.chatFontSize = loadStoredChatFontSize();
-      state.feedSelected = loadStoredFeedFilters();
       usernameInput.value = state.username;
       updateAllPopoutUrls();
       renderSessionInfo();
       renderPreview();
       renderChat();
-      renderFeedDropdown();
-      renderFeed();
       connectModFeed();
-      setInterval(renderModList, 60000);
+      setInterval(function () {
+        renderModList();
+        renderActivityList();
+        refreshStreamInfo();
+      }, 60000);
     })();
   </script>
 </body>
