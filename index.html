@@ -2043,10 +2043,13 @@
       }
 
       async function resolveModChannel(slug) {
-        const urls = [
-          "https://kick.com/api/v2/channels/" + encodeURIComponent(slug),
-          "https://web.kick.com/api/v1/channels/" + encodeURIComponent(slug)
-        ];
+        // Kick display usernames use underscores, channel slugs use hyphens
+        const variants = Array.from(new Set([slug, slug.replace(/_/g, "-")]));
+        const urls = [];
+        variants.forEach(variant => {
+          urls.push("https://kick.com/api/v2/channels/" + encodeURIComponent(variant));
+          urls.push("https://web.kick.com/api/v1/channels/" + encodeURIComponent(variant));
+        });
         let lastError = null;
         for (const url of urls) {
           try {
