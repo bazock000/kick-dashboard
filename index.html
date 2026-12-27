@@ -391,12 +391,69 @@
       overflow: hidden;
     }
 
-    .chat-iframe {
-      width: 100%;
+    .chat-list {
       height: 100%;
-      border: 0;
-      display: block;
-      transform-origin: top left;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px;
+      margin: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: var(--chat-font-size, 14px);
+      line-height: 1.45;
+    }
+
+    .chat-msg {
+      overflow-wrap: anywhere;
+    }
+
+    .chat-time {
+      color: var(--muted);
+      font-size: 0.82em;
+      margin-right: 6px;
+    }
+
+    .chat-user {
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .chat-badge {
+      display: inline-block;
+      padding: 0 5px;
+      margin-right: 5px;
+      border-radius: 4px;
+      background-color: var(--raised);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.72em;
+      font-weight: 700;
+      vertical-align: 1px;
+    }
+
+    .chat-badge.is-mod {
+      color: #53FC18;
+      border-color: rgba(83, 252, 24, 0.45);
+    }
+
+    .chat-emote {
+      height: 1.5em;
+      vertical-align: -0.35em;
+    }
+
+    .chat-msg.is-deleted .chat-text {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .chat-empty {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 24px 8px;
     }
 
     .font-size-controls {
@@ -842,12 +899,12 @@
           <div class="card-header">
             <span class="card-header-label">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <span>公式チャット</span>
+              <span>チャット（閲覧専用）</span>
             </span>
-            <div class="font-size-controls" role="group" aria-label="チャット表示倍率">
-              <button type="button" class="font-size-btn" id="chat-zoom-dec" aria-label="チャット表示を小さくする">A-</button>
-              <span class="font-size-value tabular" id="chat-zoom-label" aria-live="polite">100%</span>
-              <button type="button" class="font-size-btn" id="chat-zoom-inc" aria-label="チャット表示を大きくする">A+</button>
+            <div class="font-size-controls" role="group" aria-label="チャット文字サイズ">
+              <button type="button" class="font-size-btn" id="chat-zoom-dec" aria-label="チャットの文字サイズを小さくする">A-</button>
+              <span class="font-size-value tabular" id="chat-zoom-label" aria-live="polite">14px</span>
+              <button type="button" class="font-size-btn" id="chat-zoom-inc" aria-label="チャットの文字サイズを大きくする">A+</button>
             </div>
           </div>
 
@@ -1005,7 +1062,7 @@
         sessionStartTs: null,
         sessionViewers: null,
         previewOn: true,
-        chatZoom: 100
+        chatZoom: 14
       };
 
 
@@ -1159,55 +1216,152 @@
         previewContainer.appendChild(iframe);
       }
 
-      const CHAT_ZOOM_KEY = "kickDashboard.chatZoom";
-      const CHAT_ZOOM_MIN = 80;
-      const CHAT_ZOOM_MAX = 160;
-      const CHAT_ZOOM_STEP = 10;
+      const CHAT_FONT_KEY = "kickDashboard.chatFontSize";
+      const CHAT_FONT_MIN = 12;
+      const CHAT_FONT_MAX = 22;
+      const CHAT_FONT_STEP = 2;
+      let chatMessages = [];
 
-      function loadStoredChatZoom() {
+      function loadStoredChatFont() {
         try {
-          const raw = Number(localStorage.getItem(CHAT_ZOOM_KEY));
-          if (Number.isFinite(raw) && raw >= CHAT_ZOOM_MIN && raw <= CHAT_ZOOM_MAX) {
+          const raw = Number(localStorage.getItem(CHAT_FONT_KEY));
+          if (Number.isFinite(raw) && raw >= CHAT_FONT_MIN && raw <= CHAT_FONT_MAX) {
             return raw;
           }
         } catch (err) {
           // Ignore storage errors
         }
-        return 100;
+        return 14;
       }
 
-      function applyChatZoom() {
-        chatZoomLabel.textContent = state.chatZoom + "%";
-        chatZoomDecBtn.disabled = state.chatZoom <= CHAT_ZOOM_MIN;
-        chatZoomIncBtn.disabled = state.chatZoom >= CHAT_ZOOM_MAX;
-        const iframe = chatBody.querySelector(".chat-iframe");
-        if (!iframe) return;
-        const scale = state.chatZoom / 100;
-        iframe.style.width = (100 / scale) + "%";
-        iframe.style.height = (100 / scale) + "%";
-        iframe.style.transform = "scale(" + scale + ")";
+      function applyChatFont() {
+        chatZoomLabel.textContent = state.chatZoom + "px";
+        chatZoomDecBtn.disabled = state.chatZoom <= CHAT_FONT_MIN;
+        chatZoomIncBtn.disabled = state.chatZoom >= CHAT_FONT_MAX;
+        document.documentElement.style.setProperty("--chat-font-size", state.chatZoom + "px");
       }
 
-      function setChatZoom(next) {
-        state.chatZoom = Math.min(CHAT_ZOOM_MAX, Math.max(CHAT_ZOOM_MIN, next));
+      function setChatFont(next) {
+        state.chatZoom = Math.min(CHAT_FONT_MAX, Math.max(CHAT_FONT_MIN, next));
         try {
-          localStorage.setItem(CHAT_ZOOM_KEY, String(state.chatZoom));
+          localStorage.setItem(CHAT_FONT_KEY, String(state.chatZoom));
         } catch (err) {
           // Ignore storage errors
         }
-        applyChatZoom();
+        applyChatFont();
       }
 
       function renderChat() {
+        chatMessages = [];
         chatBody.replaceChildren();
-        const iframe = document.createElement("iframe");
-        iframe.className = "chat-iframe";
-        iframe.title = "KICK 公式チャット";
-        iframe.src = "https://kick.com/popout/" + encodeURIComponent(state.username) + "/chat";
-        chatBody.appendChild(iframe);
-        applyChatZoom();
+        const ul = document.createElement("ul");
+        ul.className = "chat-list";
+        ul.id = "chat-list";
+        ul.setAttribute("aria-label", "チャットメッセージ一覧");
+        const empty = document.createElement("li");
+        empty.className = "chat-empty";
+        empty.id = "chat-empty";
+        empty.textContent = "チャットを待機中…（このページを開いている間に届いたメッセージを表示します。送信は下の公式チャットから）";
+        ul.appendChild(empty);
+        chatBody.appendChild(ul);
+        applyChatFont();
       }
 
+      function appendChatContent(parent, content) {
+        const text = String(content || "");
+        const re = /\[emote:(\d+):([^\]]+)\]/g;
+        let last = 0;
+        let match;
+        while ((match = re.exec(text)) !== null) {
+          if (match.index > last) {
+            parent.appendChild(document.createTextNode(text.slice(last, match.index)));
+          }
+          const img = document.createElement("img");
+          img.className = "chat-emote";
+          img.src = "https://files.kick.com/emotes/" + match[1] + "/fullsize";
+          img.alt = match[2];
+          img.loading = "lazy";
+          parent.appendChild(img);
+          last = match.index + match[0].length;
+        }
+        if (last < text.length) {
+          parent.appendChild(document.createTextNode(text.slice(last)));
+        }
+      }
+
+      function appendChatMessage(data) {
+        const ul = document.getElementById("chat-list");
+        if (!ul) return;
+        const empty = document.getElementById("chat-empty");
+        if (empty) empty.remove();
+        const nearBottom = ul.scrollHeight - ul.scrollTop - ul.clientHeight < 120;
+
+        const sender = (data && data.sender) || {};
+        const identity = sender.identity || {};
+        const badges = Array.isArray(identity.badges) ? identity.badges : [];
+        const badgeTypes = badges.map(b => b && b.type).filter(Boolean);
+
+        const li = document.createElement("li");
+        li.className = "chat-msg";
+        if (data.id) li.dataset.messageId = String(data.id);
+
+        const time = document.createElement("span");
+        time.className = "chat-time tabular";
+        const created = data.created_at ? new Date(data.created_at) : new Date();
+        time.textContent = created.toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit", hour12: false });
+        li.appendChild(time);
+
+        if (badgeTypes.includes("broadcaster")) {
+          const badge = document.createElement("span");
+          badge.className = "chat-badge is-mod";
+          badge.textContent = "配信者";
+          li.appendChild(badge);
+        } else if (badgeTypes.includes("moderator")) {
+          const badge = document.createElement("span");
+          badge.className = "chat-badge is-mod";
+          badge.textContent = "MOD";
+          li.appendChild(badge);
+        } else if (badgeTypes.includes("subscriber")) {
+          const badge = document.createElement("span");
+          badge.className = "chat-badge";
+          badge.textContent = "サブスク";
+          li.appendChild(badge);
+        } else if (badgeTypes.includes("vip")) {
+          const badge = document.createElement("span");
+          badge.className = "chat-badge";
+          badge.textContent = "VIP";
+          li.appendChild(badge);
+        }
+
+        const user = document.createElement("span");
+        user.className = "chat-user";
+        user.textContent = (sender.username || "unknown") + ":";
+        if (identity.color && /^#[0-9a-fA-F]{3,8}$/.test(identity.color)) {
+          user.style.color = identity.color;
+        }
+        li.appendChild(user);
+
+        const body = document.createElement("span");
+        body.className = "chat-text";
+        appendChatContent(body, data.content);
+        li.appendChild(body);
+
+        ul.appendChild(li);
+        chatMessages.push(li);
+        while (chatMessages.length > 200) {
+          const old = chatMessages.shift();
+          old.remove();
+        }
+        if (nearBottom) {
+          ul.scrollTop = ul.scrollHeight;
+        }
+      }
+
+      function markChatMessageDeleted(messageId) {
+        if (!messageId) return;
+        const li = chatBody.querySelector('[data-message-id="' + CSS.escape(String(messageId)) + '"]');
+        if (li) li.classList.add("is-deleted");
+      }
       // ---- MOD actions realtime feed (public chat websocket, no login) ----
       const MOD_HISTORY_PREFIX = "kickDashboard.modHistory.";
       const MOD_FALLBACK_PUSHER = { app_key: "34bf7a0ff419a2a775b9", cluster: "us2" };
@@ -1451,6 +1605,7 @@
               modMessageCache.delete(modMessageCache.keys().next().value);
             }
           }
+          appendChatMessage(data);
           return;
         }
         if (eventName === "App\\Events\\SubscriptionEvent") {
@@ -1492,6 +1647,7 @@
           return;
         }
         if (eventName === "App\\Events\\MessageDeletedEvent") {
+          markChatMessageDeleted(data.id || (data.message && data.message.id));
           const msgId = String((data.message && data.message.id) || "");
           const cached = modMessageCache.get(msgId);
           const detail = cached ? [cached.sender, cached.content].filter(Boolean).join(": ") : "";
@@ -1763,11 +1919,11 @@
       });
 
       chatZoomDecBtn.addEventListener("click", function () {
-        setChatZoom(state.chatZoom - CHAT_ZOOM_STEP);
+        setChatFont(state.chatZoom - CHAT_FONT_STEP);
       });
 
       chatZoomIncBtn.addEventListener("click", function () {
-        setChatZoom(state.chatZoom + CHAT_ZOOM_STEP);
+        setChatFont(state.chatZoom + CHAT_FONT_STEP);
       });
 
       feedClearBtn.addEventListener("click", function () {
@@ -1798,7 +1954,7 @@
 
       // Initialize
       state.username = loadStoredUsername();
-      state.chatZoom = loadStoredChatZoom();
+      state.chatZoom = loadStoredChatFont();
       usernameInput.value = state.username;
       updateAllPopoutUrls();
       renderSessionInfo();
